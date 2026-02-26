@@ -1,0 +1,182 @@
+:root {
+  --bg: #0f1423;
+  --panel: #1a2238;
+  --panel-alt: #202b45;
+  --text: #e9eefb;
+  --muted: #9fb2d9;
+  --accent: #6ac2ff;
+  --tile: #2e3d63;
+  --tile-selected: #45b97c;
+  --tile-hover: #526b99;
+  --border: #30456f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #16213d, var(--bg));
+  color: var(--text);
+}
+
+.app-shell {
+  padding: 1rem;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.topbar h1 {
+  margin: 0;
+}
+
+.topbar p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: 2.1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.world-panel,
+.assistant-panel {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel) 92%, black);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.world-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  font-weight: 600;
+  color: #06213a;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+.world-viewport {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  background: var(--panel-alt);
+  min-height: 70vh;
+}
+
+.iso-world {
+  position: relative;
+  margin: 2rem auto;
+  width: 2500px;
+  height: 1300px;
+}
+
+.tile {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  transform: rotate(45deg) scale(1, 0.55);
+  border: 1px solid var(--border);
+  background: var(--tile);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.tile:hover {
+  background: var(--tile-hover);
+}
+
+.tile.selected {
+  background: var(--tile-selected);
+}
+
+.assistant-panel h2 {
+  margin-top: 0;
+}
+
+.assistant-intro {
+  color: var(--muted);
+}
+
+.message-log {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 280px;
+  max-height: 55vh;
+  overflow: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.message {
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+}
+
+.message h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+}
+
+.message p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.message.ai {
+  background: color-mix(in srgb, #1e2f55 85%, black);
+}
+
+.message.user {
+  background: color-mix(in srgb, #2d4357 85%, black);
+}
+
+.prompt-form {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--panel-alt);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.6rem;
+  resize: vertical;
+}
+
+@media (max-width: 1200px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .world-viewport {
+    min-height: 55vh;
+  }
+}

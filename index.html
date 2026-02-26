@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>App Forge Academy</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <h1>App Forge Academy</h1>
+        <p>Prototype your app in a 50 x 50 isometric world.</p>
+      </header>
+
+      <main class="main-layout">
+        <section class="world-panel" aria-label="Isometric world workspace">
+          <div class="world-controls">
+            <p><strong>Grid:</strong> 50 x 50 isometric tiles</p>
+            <button id="resetSelectionBtn" type="button">Clear Selection</button>
+          </div>
+          <div class="world-viewport">
+            <div id="isoWorld" class="iso-world" role="grid" aria-label="Isometric tile grid"></div>
+          </div>
+        </section>
+
+        <aside class="assistant-panel" aria-label="AI companion panel">
+          <h2>AI Companion</h2>
+          <p class="assistant-intro">Ask for guidance while you build your application idea.</p>
+
+          <div id="messageLog" class="message-log" aria-live="polite">
+            <article class="message ai">
+              <h3>Companion</h3>
+              <p>Welcome! Start by selecting tiles to plan your app layout, then ask me for your next step.</p>
+            </article>
+          </div>
+
+          <form id="promptForm" class="prompt-form">
+            <label for="promptInput">Your prompt</label>
+            <textarea
+              id="promptInput"
+              name="prompt"
+              rows="4"
+              placeholder="Example: How should I organize a login screen and dashboard in this world?"
+              required
+            ></textarea>
+            <button type="submit">Send Prompt</button>
+          </form>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
